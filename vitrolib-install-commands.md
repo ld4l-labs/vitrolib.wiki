@@ -4,3 +4,83 @@ These commands are mentioned in the VitroLib Installation video, and are include
 You can reach this page by either of these URLs:
 * https://github.com/ld4l-labs/vitrolib/wiki/vitrolib-install-commands
 * http://bit.ly/2elwbY0
+
+## Installing pre-requisites
+
+### Java
+
+Is Java installed?
+
+    java -version
+
+Install OpenJDK, version 7
+
+    sudo yum install java-1.7.0-openjdk
+
+### Git
+
+Is Git installed?
+
+    git --version
+
+Install Git
+
+    sudo yum install git
+
+### Maven
+
+Is Maven installed?
+
+    mvn --version
+
+Is Maven available to yum?
+
+    yum search maven
+
+Make Maven available to yum. (Only if the previous command failed)
+
+    sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo \
+         -O /etc/yum.repos.d/epel-apache-maven.repo
+
+    sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
+
+Install Maven
+
+    sudo yum install apache-maven
+
+### Tomcat
+
+Create the __tomcat__ group. (This will do nothing if the group already exists.)
+
+    sudo groupadd tomcat
+
+Create the __tomcat__ user ID in the __tomcat__ group. (Again, if the user already exists, this will have no effect.)
+
+    sudo useradd tomcat -g tomcat
+
+Install Tomcat
+ 
+    sudo yum install tomcat7 tomcat7-webapps
+
+Start Tomcat
+
+    sudo service tomcat7 start
+
+Stop Tomcat
+
+    sudo service tomcat7 stop
+
+Where is Tomcat installed? (Tomcat must be running.)
+
+    ps -ef | grep tomcat
+
+Create `setenv.sh`
+
+    cd /usr/share/tomcat7/bin
+    sudo touch setenv.sh
+    sudo chgrp tomcat setenv.sh
+    sudo vi setenv.sh
+
+Contents of `setenv.sh`
+
+    export CATALINA_OPTS="-Xms2G -Xmx2G -XX:MaxPermSize=256M"
