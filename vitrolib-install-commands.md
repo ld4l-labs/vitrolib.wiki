@@ -83,4 +83,22 @@ Create `setenv.sh`
 
 Contents of `setenv.sh`
 
-    export CATALINA_OPTS="-Xms2G -Xmx2G -XX:MaxPermSize=256M"
+    export CATALINA_OPTS="-Xms2G -Xmx2G"
+
+### MySQL
+
+Install MySQL
+
+    sudo yum install mysql-server
+
+Ensure that MySQL start when the system is re-booted.
+
+    sudo chkconfig mysqld on
+
+Make MySQL more secure
+
+    /usr/libexec/mysql55/mysql_secure_installation
+
+Start MySQL
+ 
+    sudo service mysqld start
