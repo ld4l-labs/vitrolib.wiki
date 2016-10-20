@@ -87,6 +87,10 @@ Contents of `setenv.sh`
 
 ### MySQL
 
+Is MySQL installed?
+
+    mysql --version
+
 Install MySQL
 
     sudo yum install mysql-server
