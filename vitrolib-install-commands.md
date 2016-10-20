@@ -106,6 +106,7 @@ Start MySQL
 ## Installing Vitrolib
 
 Create the distribution directory (use your own path for distribution directory)
+
     sudo mkdir /cul/src/vitrolib
     cd /cul/src/vitrolib
 
