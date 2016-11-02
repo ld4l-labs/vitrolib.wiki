@@ -112,10 +112,10 @@ Start MySQL
 Create the distribution directory (use your own path for distribution directory)
 
     sudo mkdir /cul/src/vitrolib
+    sudo chown jeb228 /cul/src/vitrolib
     cd /cul/src/vitrolib
 
 Clone the source repositories
 
-    sudo git clone https://github.com/ld4l-labs/Vitro.git -b vitrolib/master
-    sudo git clone https://github.com/ld4l-labs/vitrolib.git -b master
-
+    git clone https://github.com/ld4l-labs/Vitro.git -b vitrolib/master
+    git clone https://github.com/ld4l-labs/vitrolib.git -b master
