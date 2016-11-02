@@ -109,10 +109,14 @@ Start MySQL
 
 ## Installing Vitrolib
 
-Create the distribution directory (use your own path for distribution directory)
+Add your account to the `tomcat` group (use your own account name instead of `my_account`)
+
+    sudo usermod -a -G tomcat my_account
+
+Create the distribution directory (use your own path for distribution directory instead of `/cul/src/vitrolib`, and your own account name instead of `my_account`)
 
     sudo mkdir /cul/src/vitrolib
-    sudo chown jeb228 /cul/src/vitrolib
+    sudo chown my_account:tomcat /cul/src/vitrolib
     cd /cul/src/vitrolib
 
 Clone the source repositories
