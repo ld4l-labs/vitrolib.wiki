@@ -113,11 +113,13 @@ Add your account to the `tomcat` group (use your own account name instead of `my
 
     sudo usermod -a -G tomcat my_account
 
-Create the distribution directory (use your own path for distribution directory instead of `/cul/src/vitrolib`, and your own account name instead of `my_account`)
+Create the distribution directory (use your own path for distribution directory instead of `/cul/src/vitrolib_distribute`, and your own account name instead of `my_account`)
 
-    sudo mkdir /cul/src/vitrolib
-    sudo chown my_account:tomcat /cul/src/vitrolib
-    cd /cul/src/vitrolib
+    sudo mkdir /cul/src/vitrolib_distribute
+    sudo chown my_account:tomcat /cul/src/vitrolib_distribute
+    sudo chmod g+rw /cul/src/vitrolib_distribute
+    sudo chmod g+s /cul/src/vitrolib_distribute
+    cd /cul/src/vitrolib_distribute
 
 Clone the source repositories
 
