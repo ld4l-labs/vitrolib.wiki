@@ -124,7 +124,16 @@ Create the distribution directory (use your own path for distribution directory 
 Clone the source repositories
 
     git clone https://github.com/ld4l-labs/Vitro.git -b vitrolib/master
+    chgrp -R tomcat Vitro
+    chmod -R g+rw Vitro
+    chmod g+s `find Vitro -type d`
+    git init --bare --shared=all Vitro
+
     git clone https://github.com/ld4l-labs/vitrolib.git -b master
+    chgrp -R tomcat vitrolib
+    chmod -R g+rw vitrolib
+    chmod g+s `find vitrolib -type d`
+    git init --bare --shared=all vitrolib
 
 Create the settings file
 
@@ -134,4 +143,4 @@ Create the settings file
 Run the installation script
 
     cd vitrolib
-    sudo -u tomcat mvn install -s ../installation-settings.xml
+    sudo -u tomcat mvn install -s ../vitrolib-settings.xml
