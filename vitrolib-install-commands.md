@@ -125,3 +125,13 @@ Clone the source repositories
 
     git clone https://github.com/ld4l-labs/Vitro.git -b vitrolib/master
     git clone https://github.com/ld4l-labs/vitrolib.git -b master
+
+Create the settings file
+
+    cp vitrolib/installer/example-settings.xml vitrolib-settings.xml
+    vi vitrolib-settings.xml
+
+Run the installation script
+
+    cd vitrolib
+    sudo -u tomcat mvn install -s ../installation-settings.xml
