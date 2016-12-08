@@ -49,8 +49,8 @@ Install Maven
 
 Reset Java preferences
 
-    alternatives --config javac
-    alternatives --config java
+    sudo alternatives --config javac
+    sudo alternatives --config java
 
 ### Tomcat
 
