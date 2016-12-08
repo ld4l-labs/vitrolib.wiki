@@ -13,9 +13,9 @@ Is Java installed?
 
     java -version
 
-Install OpenJDK, version 7
+Install OpenJDK, version 8
 
-    sudo yum install java-1.7.0-openjdk
+    sudo yum install java-1.8.0-openjdk-devel
 
 ### Git
 
@@ -41,12 +41,16 @@ Make Maven available to yum. (Only if the previous command failed)
 
     sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo \
          -O /etc/yum.repos.d/epel-apache-maven.repo
-
     sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
 
 Install Maven
 
     sudo yum install apache-maven
+
+Reset Java preferences
+
+    alternatives --config javac
+    alternatives --config java
 
 ### Tomcat
 
