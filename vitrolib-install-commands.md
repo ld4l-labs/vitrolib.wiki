@@ -144,7 +144,7 @@ Create the settings file
     cp vitrolib/installer/example-settings.xml vitrolib-settings.xml
     vi vitrolib-settings.xml
 
-Create the vitrolib home directory
+Create the vitrolib home directory (use the location that you selected instead of "/cul/data/vitrolib_home")
 
     sudo mkdir /cul/data/vitrolib_home
     sudo chown tomcat:tomcat /cul/data/vitrolib_home/
@@ -159,3 +159,12 @@ Run the installation script
     mysql -u root -p
     CREATE DATABASE vitrodb CHARACTER SET utf8;
     GRANT ALL ON vitrodb.* TO 'vitrolibUser'@'localhost' IDENTIFIED BY 'vitrolibPass';
+
+### Set the runtime properties (use the location that you selected instead of "/cul/data/vitrolib_home")
+
+    cd /cul/data/vitrolib_home/config/
+    sudo -u tomcat cp example.applicationSetup.n3 applicationSetup.n3
+
+    cd /cul/data/vitrolib_home/
+    sudo -u tomcat cp config/example.runtime.properties runtime.properties
+    sudo -u tomcat vi runtime.properties
