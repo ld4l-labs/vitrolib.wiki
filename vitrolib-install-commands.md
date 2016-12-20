@@ -117,13 +117,14 @@ Add your account to the `tomcat` group (use your own account name instead of `my
 
     sudo usermod -a -G tomcat my_account
 
-Create the distribution directory (use your own path for distribution directory instead of `/cul/src/vitrolib_distribute`, and your own account name instead of `my_account`)
+Create the distribution directory (use your own path for distribution directory instead of 
+`/path/to/vitrolib_distribute`, and your own account name instead of `my_account`)
 
-    sudo mkdir /cul/src/vitrolib_distribute
-    sudo chown my_account:tomcat /cul/src/vitrolib_distribute
-    sudo chmod g+rw /cul/src/vitrolib_distribute
-    sudo chmod g+s /cul/src/vitrolib_distribute
-    cd /cul/src/vitrolib_distribute
+    sudo mkdir /path/to/vitrolib_distribute
+    sudo chown my_account:tomcat /path/to/vitrolib_distribute
+    sudo chmod g+rw /path/to/vitrolib_distribute
+    sudo chmod g+s /path/to/vitrolib_distribute
+    cd /path/to/vitrolib_distribute
 
 Clone the source repositories
 
@@ -144,10 +145,10 @@ Create the settings file
     cp vitrolib/installer/example-settings.xml vitrolib-settings.xml
     vi vitrolib-settings.xml
 
-Create the vitrolib home directory (use the location that you selected instead of "/cul/data/vitrolib_home")
+Create the vitrolib home directory (use the location that you selected instead of "/path/to/vitrolib_home")
 
-    sudo mkdir /cul/data/vitrolib_home
-    sudo chown tomcat:tomcat /cul/data/vitrolib_home/
+    sudo mkdir /path/to/vitrolib_home
+    sudo chown tomcat:tomcat /path/to/vitrolib_home/
 
 Run the installation script
 
@@ -160,11 +161,11 @@ Run the installation script
     CREATE DATABASE vitrodb CHARACTER SET utf8;
     GRANT ALL ON vitrodb.* TO 'vitrolibUser'@'localhost' IDENTIFIED BY 'vitrolibPass';
 
-### Set the runtime properties (use the location that you selected instead of "/cul/data/vitrolib_home")
+### Set the runtime properties (use the location that you selected instead of "/path/to/vitrolib_home")
 
-    cd /cul/data/vitrolib_home/config/
+    cd /path/to/vitrolib_home/config/
     sudo -u tomcat cp example.applicationSetup.n3 applicationSetup.n3
 
-    cd /cul/data/vitrolib_home/
+    cd /path/to/vitrolib_home/
     sudo -u tomcat cp config/example.runtime.properties runtime.properties
     sudo -u tomcat vi runtime.properties
