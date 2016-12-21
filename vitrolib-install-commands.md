@@ -173,5 +173,27 @@ Use the location that you selected instead of `/path/to/vitrolib_home`
 
 ### Starting and stopping VitroLib
 
+Start Tomcat
+
     sudo service tomcat7 start
+
+Enter this location in your browser (use the hostname or IP address of your server instead of `my.server`)
+
+    http://my.server:8080/vitrolib
+
+Stop Tomcat
+
     sudo service tomcat7 stop
+
+## Troubleshooting
+
+Looking at the log file (use your Tomcat location instead of `path/to/tomcat`)
+    
+    cd /path/to/tomcat/logs
+    grep StartupManager vitrolib.all.log
+    grep ERROR vitrolib.all.log
+
+Using curl
+
+    curl --head http://localhost:8080/vitrolib
+    curl http://localhost:8080/vitrolib
