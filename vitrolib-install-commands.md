@@ -169,3 +169,8 @@ Run the installation script
     cd /path/to/vitrolib_home/
     sudo -u tomcat cp config/example.runtime.properties runtime.properties
     sudo -u tomcat vi runtime.properties
+
+### Starting and stopping VitroLib
+
+    sudo service tomcat7 start
+    sudo service tomcat7 stop
